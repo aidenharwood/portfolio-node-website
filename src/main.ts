@@ -1,6 +1,8 @@
 import { createApp } from 'vue'
+import '@fontsource-variable/onest'
+import '@fontsource-variable/tektur'
+import '@fontsource-variable/jetbrains-mono'
 import './style.css'
-import 'primeicons/primeicons.css'
 import App from './App.vue'
 import router from './router'
 

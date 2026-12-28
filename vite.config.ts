@@ -23,6 +23,7 @@ export default defineConfig({
       '/k9s': {
         target: 'http://localhost:4000',
         changeOrigin: true,
+        ws: true,
       },
       '/images': {
         target: 'http://localhost:4000',

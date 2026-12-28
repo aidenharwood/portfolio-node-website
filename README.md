@@ -1,5 +1,27 @@
-# Vue 3 + TypeScript + Vite
+# portfolio-node-website
 
-This template should help get you started developing with Vue 3 and TypeScript in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+The frontend of [aidenharwood.uk](https://aidenharwood.uk): Vue 3, TypeScript, Vite and Tailwind CSS.
 
-Learn more about the recommended Project Setup and IDE Support in the [Vue Docs TypeScript Guide](https://vuejs.org/guide/typescript/overview.html#project-setup).
+## Development
+
+```bash
+npm install
+npm run dev
+```
+
+The site runs on http://localhost:3000 and expects [portfolio-node-api](https://github.com/aidenharwood/portfolio-node-api) on port 4000. Without it the room still works, but projects, posts and the terminal don't load.
+
+`npm run build` type-checks and builds. A push to `main` deploys.
+
+## Where things are
+
+| Path | What it is |
+| --- | --- |
+| `src/room/iso.ts` | The isometric voxel renderer |
+| `src/room/models.ts` | Everything in the room, block by block |
+| `src/room/objects.ts` | What each object says and links to, and which object stands for which project |
+| `src/components/cluster/route-map.ts` | The stops and lines on the How it works map |
+| `src/composables/useTerminalSession.ts` | The browser's side of the terminal |
+| `src/components/markdown/` | Components that posts and projects can use, by file name |
+
+Projects and posts live in their own repositories. A new project shows up by itself, with a crate as its picture until it gets an object of its own in `objects.ts`.
