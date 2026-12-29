@@ -1,59 +1,16 @@
-import { ref, onMounted, watch, readonly } from 'vue'
+import { computed, ref } from 'vue'
 
 export type Theme = 'light' | 'dark'
 
-const theme = ref<Theme>('dark') // Default to dark mode
+// index.html sets the class before first paint, from the saved choice or the system setting
+const theme = ref<Theme>(document.documentElement.classList.contains('dark') ? 'dark' : 'light')
+
+function toggleTheme() {
+  theme.value = theme.value === 'dark' ? 'light' : 'dark'
+  document.documentElement.classList.toggle('dark', theme.value === 'dark')
+  localStorage.setItem('theme', theme.value)
+}
 
 export function useTheme() {
-  const setTheme = (newTheme: Theme) => {
-    theme.value = newTheme
-    
-    // Update DOM class
-    if (newTheme === 'dark') {
-      document.documentElement.classList.add('dark')
-    } else {
-      document.documentElement.classList.remove('dark')
-    }
-    
-    // Persist in localStorage
-    localStorage.setItem('theme', newTheme)
-  }
-
-  const toggleTheme = () => {
-    setTheme(theme.value === 'dark' ? 'light' : 'dark')
-  }
-
-  const initTheme = () => {
-    // Check for saved theme preference or default to dark
-    const savedTheme = localStorage.getItem('theme') as Theme | null
-    const initialTheme = savedTheme || 'dark'
-    
-    // Check for system preference only if no saved preference
-    if (!savedTheme) {
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-      setTheme(prefersDark ? 'dark' : 'light')
-    } else {
-      setTheme(initialTheme)
-    }
-  }
-
-  // Watch for changes and persist them
-  watch(theme, (newTheme) => {
-    if (newTheme === 'dark') {
-      document.documentElement.classList.add('dark')
-    } else {
-      document.documentElement.classList.remove('dark')
-    }
-  })
-
-  onMounted(() => {
-    initTheme()
-  })
-
-  return {
-    theme: readonly(theme),
-    setTheme,
-    toggleTheme,
-    initTheme
-  }
+  return { theme, isDark: computed(() => theme.value === 'dark'), toggleTheme }
 }

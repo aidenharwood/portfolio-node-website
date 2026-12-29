@@ -1,72 +1,16 @@
-import type { ClassValue } from "clsx"
-import { clsx } from "clsx"
-import { twMerge } from "tailwind-merge"
-
-export function cn(...inputs: ClassValue[]) {
-  return twMerge(clsx(inputs))
-}
-
-/**
- * Format a date string or Date object into a readable format
- * Simple implementation that matches the original approach
- */
-export function formatDate(dateInput: string | Date): string {
-  if (!dateInput) return ''
-  
-  let date: Date
-  
-  if (typeof dateInput === 'string') {
-    date = new Date(dateInput)
-  } else {
-    date = dateInput
-  }
-  
-  // Check if date is invalid
-  if (isNaN(date.getTime())) {
-    return ''
-  }
-  
-  return date.toLocaleDateString('en-US', { 
-    year: 'numeric', 
-    month: 'long', 
-    day: 'numeric' 
+/** Format a timestamp from the API, which reads dates as UTC. Undated content has an epoch of 0. */
+export function formatDate(epoch: number): string {
+  if (!epoch) return ''
+  return new Date(epoch).toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
   })
 }
 
-/**
- * Calculate estimated reading time for text content
- */
+/** Estimated reading time in minutes, at 200 words a minute */
 export function getReadTime(text: string): number {
-  const wordsPerMinute = 200
-  const wordCount = text.split(/\s+/).filter(word => word.length > 0).length
-  return Math.max(1, Math.ceil(wordCount / wordsPerMinute))
-}
-
-/**
- * Deep merge two objects, preserving nested structures
- */
-export function deepMerge(target: any, source: any): any {
-  if (!source || typeof source !== 'object') {
-    return target
-  }
-  
-  if (!target || typeof target !== 'object') {
-    return source
-  }
-  
-  const result = { ...target }
-  
-  for (const key in source) {
-    if (source.hasOwnProperty(key)) {
-      if (source[key] && typeof source[key] === 'object' && !Array.isArray(source[key])) {
-        // Recursively merge objects
-        result[key] = deepMerge(target[key] || {}, source[key])
-      } else {
-        // For arrays and primitive values, replace directly
-        result[key] = source[key]
-      }
-    }
-  }
-  
-  return result
+  const words = text.split(/\s+/).filter(Boolean).length
+  return Math.max(1, Math.round(words / 200))
 }

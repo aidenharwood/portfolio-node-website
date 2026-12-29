@@ -1,7 +1,10 @@
+import { findJson, getJson, once } from './api'
+
 export interface ProjectMeta {
   title: string;
   description: string;
   date: string;
+  dateEpoch: number;
   slug: string;
   excerpt?: string;
   tags?: string[];
@@ -9,18 +12,10 @@ export interface ProjectMeta {
   github?: string;
   demo?: string;
   featured?: boolean;
-  body?: string;
   rawContent?: string;
-  file?: string;
 }
 
-export async function getAllProjects(): Promise<ProjectMeta[]> {
-  const res = await fetch(`/api/projects`);
-  return await res.json();
-}
+export const getAllProjects = once(() => getJson<ProjectMeta[]>('/api/projects'))
 
-export async function fetchProject(slug: string): Promise<ProjectMeta | null> {
-  const res = await fetch(`/api/projects/${slug}`);
-  if (!res.ok) return null;
-  return await res.json();
-}
+export const fetchProject = (slug: string) =>
+  findJson<ProjectMeta>(`/api/projects/${encodeURIComponent(slug)}`)
