@@ -3,7 +3,7 @@ import { computed, ref } from 'vue'
 import { useClusterStatus } from '@/composables/useClusterStatus'
 import { useTheme } from '@/composables/useTheme'
 import { project } from '@/room/iso'
-import { foreground, furniture, lamp, LED, SERVER_LIGHTS, serverLight, shell, sunlight, tellyLight, type ObjectId } from '@/room/models'
+import { deskTop, foreground, furniture, hands, lamp, LED, SERVER_LIGHTS, serverLight, shell, sunlight, tellyLight, type ObjectId } from '@/room/models'
 import { roomObjects } from '@/room/objects'
 import IsoShapes from './IsoShapes.vue'
 
@@ -63,6 +63,12 @@ const lights = computed(() =>
           <IsoShapes :shapes="[light.shape]" />
         </g>
       </template>
+      <template v-else-if="id === 'laptop'">
+        <g v-for="(hand, i) in hands" :key="i" class="typing" :style="{ animationDelay: `${i * -0.35}s` }">
+          <IsoShapes :shapes="hand" :night="isDark" />
+        </g>
+        <IsoShapes :shapes="deskTop" :night="isDark" />
+      </template>
     </g>
 
     <g
@@ -118,6 +124,18 @@ const lights = computed(() =>
 }
 .blinking {
   animation: blink 1.2s infinite alternate;
+}
+/* Bursts of typing, with a pause to think */
+.typing {
+  animation: type 5s infinite;
+}
+@keyframes type {
+  0%, 6%, 12%, 18%, 24%, 30%, 36%, 100% {
+    transform: none;
+  }
+  3%, 9%, 15%, 21%, 27%, 33% {
+    transform: translateY(-2.5px);
+  }
 }
 @keyframes blink {
   to {

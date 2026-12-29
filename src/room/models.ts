@@ -1,7 +1,7 @@
 /**
  * What's in the room, block by block.
  */
-import containmentArt from '@/assets/images/containment.webp'
+import tellyPicture from '@/assets/images/telly.webp'
 import { box, floorPanel, glow, leftPanel, picture, rightPanel, type Shape } from './iso'
 
 const WOOD = '#a3602f'
@@ -76,7 +76,7 @@ const telly = (): Shape[] => [
   ...box(4.1, 0.1, 0, 5.9, 1.5, 1.2, WOOD),
   ...[4.3, 6.2, 8.1].map((x) => leftPanel(1.61, x, 0.2, 1.75, 0.8, DARK_WOOD)),
   ...box(4.2, 0.02, 2.5, 5.6, 0.22, 3.25, '#17131f'),
-  picture(containmentArt, 4.35, 0.25, 2.65, 5.3, 2.95),
+  picture(tellyPicture, 4.35, 0.25, 2.65, 5.3, 2.95),
 ]
 
 const server = (): Shape[] => [
@@ -111,6 +111,7 @@ const aiden = (): Shape[] => [
   leftPanel(5.86, 2.42, 3.6, 0.5, 0.1, HAIR),
 ]
 
+/** The desk comes in layers, so Aiden's hands can type between the desk and the laptop. */
 const desk = (): Shape[] => [
   ...box(0.7, 6.5, 0, 0.2, 0.2, 2, WOOD),
   ...box(3.5, 6.5, 0, 1.2, 1.75, 2, DARK_WOOD),
@@ -119,10 +120,11 @@ const desk = (): Shape[] => [
   ...box(0.7, 8.1, 0, 0.2, 0.2, 2, WOOD),
   ...box(0.5, 6.3, 2, 4.4, 2.1, 0.2, WOOD),
   ...[1.6, 3.32].flatMap((x) => box(x, 5.65, 2.3, 0.4, 1.15, 0.38, SUIT)), // Aiden's arms rest on it
-  ...[1.65, 3.36].flatMap((x) => box(x, 6.8, 2.25, 0.32, 0.3, 0.25, SKIN)),
-  ...box(0.85, 7.2, 2.2, 0.34, 0.34, 0.42, CREAM),
-  ...laptop(1.85, 6.95, 2.2),
 ]
+
+export const hands: Shape[][] = [1.65, 3.36].map((x) => box(x, 6.8, 2.25, 0.32, 0.3, 0.25, SKIN))
+
+export const deskTop: Shape[] = [...box(0.85, 7.2, 2.2, 0.34, 0.34, 0.42, CREAM), ...laptop(1.85, 6.95, 2.2)]
 
 const windowView = (): Shape[] => {
   const shapes: Shape[] = [
@@ -211,7 +213,7 @@ export const icons = {
   books: bookshelf(),
   ship: ship(0, 0, 0),
   print: print(0, 0, 0),
-  telly: [...box(0, 0, 0, 5.6, 0.22, 3.25, '#17131f'), picture(containmentArt, 0.15, 0.23, 0.15, 5.3, 2.95)],
+  telly: [...box(0, 0, 0, 5.6, 0.22, 3.25, '#17131f'), picture(tellyPicture, 0.15, 0.23, 0.15, 5.3, 2.95)],
   router: router(0, 0, 0),
   laptop: laptop(0, 0, 0),
   crate: crate(),

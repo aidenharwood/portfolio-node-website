@@ -14,7 +14,7 @@ const others = computed(() => projects.value?.filter((project) => project !== le
 
 <template>
   <PageHeader title="Projects" intro="Games and tools for the browser, and the infrastructure they run on." />
-  <div class="wrap"><LoadState :state="state" what="projects" /></div>
+  <div v-if="state !== 'ready'" class="wrap"><LoadState :state="state" what="projects" /></div>
   <FeaturedProject v-if="lead" :project="lead" />
   <section v-if="others.length" class="band wrap"><ProjectGrid :projects="others" /></section>
 </template>

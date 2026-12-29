@@ -56,10 +56,23 @@ watch(
   { immediate: true }
 )
 
+async function copyCode(event: MouseEvent) {
+  const button = (event.target as Element).closest<HTMLButtonElement>('.copy')
+  const code = button?.closest('.code')?.querySelector('code')?.textContent
+  if (!button || code == null) return
+  try {
+    await navigator.clipboard.writeText(code)
+    button.textContent = 'Copied'
+  } catch {
+    button.textContent = 'Couldn’t copy'
+  }
+  setTimeout(() => { button.textContent = 'Copy' }, 2000)
+}
+
 watch(isDark, drawDiagrams)
 onBeforeUnmount(unmountComponents)
 </script>
 
 <template>
-  <div ref="root" class="prose" />
+  <div ref="root" class="prose" @click="copyCode" />
 </template>

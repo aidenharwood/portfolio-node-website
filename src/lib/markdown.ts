@@ -30,7 +30,7 @@ const marked = new Marked({
       const filename = rest.join(' ').match(/(?:filename|title)=(\S+)/)?.[1]
       const code = hljs.getLanguage(lang) ? hljs.highlight(text, { language: lang }).value : escapeHtml(text)
       const caption = filename ? `<figcaption>${escapeHtml(decodeURIComponent(filename))}</figcaption>` : ''
-      return `<figure class="code">${caption}<pre tabindex="0"><code>${code}</code></pre></figure>`
+      return `<figure class="code">${caption}<button type="button" class="copy">Copy</button><pre tabindex="0"><code>${code}</code></pre></figure>`
     },
     table(token) {
       // Same as marked's own table, in a wrapper that scrolls on small screens
