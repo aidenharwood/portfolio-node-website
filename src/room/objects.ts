@@ -65,7 +65,7 @@ export const roomObjects: RoomObject[] = [
     name: 'Router',
     label: project(8.2, 1.7, 0.55),
     title: 'Cilium and Hubble',
-    text: 'Cilium handles networking inside the cluster, and Hubble shows which services are talking to each other.',
+    text: 'Fast, observable networking for Kubernetes, and a live map of which services are talking to each other.',
     to: '/projects/cilium-cni-with-hubble-ui',
     action: 'See the project',
   },
